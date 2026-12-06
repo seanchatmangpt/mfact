@@ -68,6 +68,12 @@ TARGETS = [
     ("ProcInt.Petri.Reachability", "ProcInt.PetriNet.reaches_add"),
     ("ProcInt.Petri.Covering", "ProcInt.PetriNet.unbounded_self_cover"),
     ("ProcInt.Petri.Covering", "ProcInt.PetriNet.exists_infinite_injective_run"),
+    # Covering.lean coverage lane (2026-10-13): remaining substantive
+    # subset/safety theorems in the largest unwitnessed module.
+    ("ProcInt.Petri.Covering", "ProcInt.PetriNet.reaches_repetitionFree"),
+    ("ProcInt.Petri.Covering", "ProcInt.PetriNet.infinite_run_of_unbounded"),
+    ("ProcInt.Petri.Covering", "ProcInt.PetriNet.exists_run_endMarking_eq"),
+    ("ProcInt.Petri.Covering", "ProcInt.PetriNet.Run.coverTransition_spec"),
     ("ProcInt.Petri.Unfolding", "ProcInt.OccurrenceNet.acyclic_no_self_flow"),
     ("ProcInt.Workflow.Soundness", "ProcInt.WfNet.sound_iff_shortCircuit_live_bounded"),
 ]
