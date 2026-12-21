@@ -1,4 +1,4 @@
-=== Quadrature negative controls (b130f4a) ===
+=== Quadrature negative controls (687e9f82cf) ===
 refusal: standing quadrature open. Orphans:
   unsupported_eval: ['proven']
 [1/7] Loading TTL declaration catalog..............PASS
@@ -16,7 +16,7 @@ CONTROL1(corrupt eval number): PASS - typed refusal exit 2, unsupported_eval det
 [5/7] Reading process evidence.....................PASS
 [6/7] Checking paper claims/evaluation.............PASS
 [7/7] Generating quadrature witness graph..........PASS
-quadrature graph: /var/folders/s6/jqyw48zs39z38b_3f6f_x2sc0000gn/T/tmp.bbjxKsjEJ4/q2.ttl (proven surface = 145)
+quadrature graph: /var/folders/s6/jqyw48zs39z38b_3f6f_x2sc0000gn/T/tmp.DuiaeSZymf/q2.ttl (proven surface = 197)
 CONTROL2(fake claim, no evidence): PASS - claim_to_evidence edge FAIL + orphan_paper_claims > 0
 refusal: standing quadrature open. Orphans:
   ttl_without_lean: ['ProcInt.fake_orphan_theorem_zzz']
@@ -30,4 +30,12 @@ refusal: standing quadrature open. Orphans:
 [6/7] Checking paper claims/evaluation.............PASS
 [7/7] Generating quadrature witness graph..........PASS
 CONTROL3(fake proven TTL decl): PASS - typed refusal exit 2, ttl_without_lean orphan
-controls: 3 refused correctly, 0 failed to refuse
+refusal: unsupported_env_value: SORRY_COUNT='20  # census residue (witnessed class)\n' is not a bare non-negative integer. standing.env is builder-emitted; hand-written content is MANUAL_RELEASE_COUNT class.
+[1/7] Loading TTL declaration catalog..............PASS
+[2/7] Reading Lean symbol inventory................PASS
+[3/7] Reading axiom/proof audit....................PASS
+[4/7] Reading release manifest.....................PASS
+[5/7] Reading process evidence.....................PASS
+[6/7] Checking paper claims/evaluation.............PASS
+CONTROL4(inline comment in standing.env): PASS - typed refusal exit 2, unsupported_env_value
+controls: 4 refused correctly, 0 failed to refuse

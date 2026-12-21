@@ -13,8 +13,8 @@ say() { echo "$1" | tee -a "$LOG"; }
 
 echo "=== Quadrature negative controls ($(git -C /Users/sac/mfact rev-parse --short HEAD)) ===" > "$LOG"
 
-# Control 1: corrupt one evaluation number (proven count 145 -> 144) in a COPY.
-sed 's/145/144/g' /Users/sac/mfact/paper/evaluation.tex > "$SCRATCH/eval.tex"
+# Control 1: corrupt one evaluation number (proven count 197 -> 196) in a COPY.
+sed 's/197/196/g' /Users/sac/mfact/paper/evaluation.tex > "$SCRATCH/eval.tex"
 QUAD_EVAL_TEX="$SCRATCH/eval.tex" QUAD_OUT="$SCRATCH/q1.ttl" python3 "$BUILDER" >> "$LOG" 2>&1
 rc=$?
 if [ $rc -eq 2 ] && grep -q 'unsupported_eval' "$LOG"; then
@@ -53,6 +53,27 @@ if [ $rc -eq 2 ] && grep -q 'ttl_without_lean' "$LOG"; then
   say "CONTROL3(fake proven TTL decl): PASS - typed refusal exit 2, ttl_without_lean orphan"; PASS=$((PASS+1))
 else
   say "CONTROL3(fake proven TTL decl): FAIL - exit=$rc"; FAIL=$((FAIL+1))
+fi
+
+# Control 4: standing.env value carrying an inline comment — the
+# MANUAL_RELEASE_COUNT class witnessed 2026-12-21: a census lane hand-wrote
+# 'SORRY_COUNT=20  # ...' into the builder-emitted standing.env, the
+# generator interpolated it raw into the generated TTL, and ggen refused the
+# pack (FM-GRAPH-002). The builder must refuse typed BEFORE any Turtle
+# emission, never interpolate raw env text.
+mkdir -p "$SCRATCH/root/release" "$SCRATCH/root/procint" "$SCRATCH/root/paper"
+cp /Users/sac/mfact/release/standing.env "$SCRATCH/root/release/standing.env"
+sed -i '' 's/^SORRY_COUNT=.*/SORRY_COUNT=20  # census residue (witnessed class)/' "$SCRATCH/root/release/standing.env"
+ln -s /Users/sac/mfact/release/release-manifest.json "$SCRATCH/root/release/release-manifest.json"
+ln -s /Users/sac/mfact/procint/AxiomAudit.lean "$SCRATCH/root/procint/AxiomAudit.lean"
+ln -s /Users/sac/mfact/procint/ProcInt "$SCRATCH/root/procint/ProcInt"
+ln -s /Users/sac/mfact/paper/evaluation.tex "$SCRATCH/root/paper/evaluation.tex"
+MFACT_ROOT="$SCRATCH/root" QUAD_OUT="$SCRATCH/q4.ttl" python3 "$BUILDER" >> "$LOG" 2>&1
+rc=$?
+if [ $rc -eq 2 ] && grep -q 'unsupported_env_value' "$LOG"; then
+  say "CONTROL4(inline comment in standing.env): PASS - typed refusal exit 2, unsupported_env_value"; PASS=$((PASS+1))
+else
+  say "CONTROL4(inline comment in standing.env): FAIL - exit=$rc, builder interpolated raw env text into Turtle"; FAIL=$((FAIL+1))
 fi
 
 say "controls: $PASS refused correctly, $FAIL failed to refuse"

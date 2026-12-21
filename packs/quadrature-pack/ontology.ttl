@@ -23,7 +23,7 @@ quad:Result a quad:Results ;
   quad:claimCount 5 ;
   quad:evalCount 6 ;
   quad:eventCount 10 ;
-  quad:releaseTag "v26.7.7-procint-certified" ;
+  quad:releaseTag "v4.31.0" ;
   quad:foldHash "942facf32d48cd1a26c0f06b9396c6c150ab4d95d601bd090a8e1b9e7ef2d434" ;
   quad:sorryCount 0 ;
   quad:admitCount 0 ;

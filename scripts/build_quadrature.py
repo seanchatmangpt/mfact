@@ -119,6 +119,23 @@ ok6 = step(6, 'Checking paper claims/evaluation', not unsupported)
 senv = dict(l.split('=', 1) for l in
             open(os.path.join(ROOT, 'release/standing.env'))
             if '=' in l and not l.startswith('#'))
+
+def env_int(key):
+    # standing.env is builder-emitted (Ledger Law: release/* is not
+    # hand-editable; hand-written env content is MANUAL_RELEASE_COUNT class).
+    # Witnessed 2026-12-21: a hand-edit carried an inline comment into the
+    # env, was interpolated raw into this generated TTL, and ggen refused the
+    # pack (FM-GRAPH-002). Integer env fields are parsed, never interpolated
+    # raw: a non-integer value refuses typed at the builder, before any
+    # Turtle emission.
+    raw = senv.get(key, '')
+    if not re.fullmatch(r'\d+', raw.strip()):
+        print('refusal: unsupported_env_value: '
+              f'{key}={raw!r} is not a bare non-negative integer. '
+              'standing.env is builder-emitted; hand-written content is '
+              'MANUAL_RELEASE_COUNT class.', file=sys.stderr)
+        sys.exit(2)
+    return raw.strip()
 crown = ('proven' if 'def crownJewel_status : String := "proven"' in text
          else 'stated' if 'def crownJewel_status : String := "stated"' in text
          else 'unknown')
@@ -180,8 +197,8 @@ L = ['@prefix quad: <https://mfact.dev/quadrature#> .',
      f'  quad:eventCount {len(events)} ;',
      f'  quad:releaseTag "{tag}" ;',
      f'  quad:foldHash "{man["foldHash"]}" ;',
-     f'  quad:sorryCount {senv.get("SORRY_COUNT", "UNKNOWN").strip()} ;',
-     f'  quad:admitCount {senv.get("ADMIT_COUNT", "UNKNOWN").strip()} ;',
+     f'  quad:sorryCount {env_int("SORRY_COUNT")} ;',
+     f'  quad:admitCount {env_int("ADMIT_COUNT")} ;',
      f'  quad:statedCount {len(man["statedNotProven"])} ;',
      f'  quad:totalDecls {len(man["artifacts"])} ;',
      f'  quad:axiomAudit "{senv.get("AXIOM_AUDIT", "UNKNOWN").strip()}" ;',

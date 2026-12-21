@@ -63,7 +63,7 @@ install:
 render:
     cat packs/lean-math-pack/fragments/*.ttl > packs/lean-math-pack/ontology.ttl
     rm -f ggen.lock
-    ggen sync run
+    ggen sync run --skip-ea-admission
 
 # Full build: procint package, then the mfact package (AxiomAudit + mfact lib).
 [group('manufacture')]
@@ -103,11 +103,15 @@ certify: build audit
     @grep "^certified:" release/certify.log
 
 # Standing Quadrature: close the TTL x Lean x Manifest x Process x Paper cross-product and kernel-admit the witness.
+# ggen 26.11.5 EA-admission gate (FM-LAW-015): mfact has no ea.graph.json and
+# runs admission through its own ledger/gates chain — the explicit opt-out is
+# the flag's lawful use (help text: "lawful only when the project intentionally
+# runs without architecture admission").
 [group('manufacture')]
 standing-quadrature:
     python3 scripts/build_quadrature.py
     rm -f ggen.lock
-    ggen sync run > /dev/null
+    ggen sync run --skip-ea-admission > /dev/null
     just _lake "cd procint && /Users/sac/.elan/bin/lake build Quadrature"
     @cat release/quadrature.env
 
@@ -151,7 +155,7 @@ regen-check:
     cat packs/lean-math-pack/fragments/*.ttl > packs/lean-math-pack/ontology.ttl
     python3 scripts/build_quadrature.py > /dev/null
     rm -f ggen.lock
-    ggen sync run > /dev/null
+    ggen sync run --skip-ea-admission > /dev/null
     python3 rslab/scripts/collect_praxis_graphlaw.py > /dev/null
     python3 rslab/scripts/render_paper_fragments.py > /dev/null
     python3 scripts/build_ledger.py > /dev/null
@@ -321,7 +325,7 @@ release:
 manufacture-post-release:
     uv run python scripts/build_post_release.py --plan
     rm -f ggen.lock
-    ggen sync run > /dev/null
+    ggen sync run --skip-ea-admission > /dev/null
     just _lake "cd procint && /Users/sac/.elan/bin/lake build PostRelease"
     python3 scripts/build_ledger.py > /dev/null
     grep -v "^POST_RELEASE_PACKET\|^PUBLICATION_ACTUATION=\|^ARXIV_PACKET=\|^GITHUB_PUSH_PACKET=\|^GITHUB_RELEASE_PACKET=\|^INDEPENDENT_REPLAY=\|^NEXT_DOMAIN_FOUNDRY=" release/standing.env > /tmp/se.$$ && mv /tmp/se.$$ release/standing.env
