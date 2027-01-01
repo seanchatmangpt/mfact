@@ -25,7 +25,7 @@ jobs:
     steps:
       - name: Consume bridge artifact
         id: bridge
-        uses: leanprover-community/privilege-escalation-bridge/consume@f5dfe313a79647c07315b451b2dc2a81a161a50d # v1.2.0
+        uses: leanprover-community/privilege-escalation-bridge/consume@120e98bbb1e9438be8973be645ef67e9cddc39ba # v2.1.0
         with:
           token: ${{ github.token }}
           artifact: workflow-data
@@ -36,7 +36,7 @@ jobs:
 
       - name: Find existing olean-report comment
         if: steps.bridge.outputs.pr_number != ''
-        uses: peter-evans/find-comment@b30e6a3c0ed37e7c023ccd3f1db5c6c0b0c23aad # v4
+        uses: peter-evans/find-comment@7bb51b3866e660a7eb06e08a0cf7d91463c82b67 # v4
         id: find-comment
         with:
           issue-number: ${{ steps.bridge.outputs.pr_number }}
@@ -45,7 +45,7 @@ jobs:
 
       - name: Post or update olean-report comment
         if: steps.bridge.outputs.pr_number != ''
-        uses: peter-evans/create-or-update-comment@e8674b075228eee787fea43ef493e45ece1004c9 # v4
+        uses: peter-evans/create-or-update-comment@ee1792e7f5fa94c6de14b15cce9615664734c35d # v4
         with:
           comment-id: ${{ steps.find-comment.outputs.comment-id }}
           issue-number: ${{ steps.bridge.outputs.pr_number }}
